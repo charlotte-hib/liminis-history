@@ -37,6 +37,9 @@ RUN --mount=type=cache,target=/root/.gradle,sharing=locked ./gradlew --no-daemon
 # Ubuntu 24.04, here and for the site: the 26.04 base the plain 25-jre tag now carries ships pebble, built with a Go
 # that has a critical vulnerability, though these images never run it. Back to 25-jre once a newer pebble lands there.
 FROM eclipse-temurin:25-jre-noble AS review
+# The fixes Ubuntu published since the base image was built: the scan finds known vulnerabilities in its packages
+# (OpenSSL, expat, util-linux) long before a new eclipse-temurin image carries them.
+RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 # One user id across the review's images (curate's too): auth writes the clients' secrets to a volume curate reads.
 RUN useradd --uid 10001 --home /app app && mkdir -p /app /secrets && chown app /app /secrets
 WORKDIR /app
@@ -58,6 +61,9 @@ EXPOSE 9000
 ENTRYPOINT ["java", "-jar", "app.jar"]
 
 FROM eclipse-temurin:25-jre-noble AS site
+# The fixes Ubuntu published since the base image was built: the scan finds known vulnerabilities in its packages
+# (OpenSSL, expat, util-linux) long before a new eclipse-temurin image carries them.
+RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 RUN useradd --system --home /app app
 WORKDIR /app
 COPY --from=build /app.jar app.jar
