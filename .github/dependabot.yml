@@ -63,3 +63,8 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # A new Postgres major refuses to start on the data of the last one: the review database, which keeps the
+      # curators' decisions, needs pg_upgrade. Moved by hand, with that upgrade.
+      - dependency-name: postgres
+        update-types: [version-update:semver-major]
