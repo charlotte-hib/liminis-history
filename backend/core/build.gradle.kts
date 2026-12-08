@@ -32,6 +32,8 @@ dependencies {
 	runtimeOnly("org.postgresql:postgresql")
 	// The Wikipedia REST client that fills in bios and portraits (service/WikipediaClient).
 	implementation("org.springframework.boot:spring-boot-starter-restclient")
+	// Problem Details' instance (web/ProblemInstance): every app that uses core brings Spring MVC itself.
+	compileOnly("org.springframework:spring-webmvc")
 	implementation("org.jetbrains.kotlin:kotlin-reflect")
 	implementation("tools.jackson.module:jackson-module-kotlin")
 	implementation("org.mapstruct:mapstruct:$mapstructVersion")
