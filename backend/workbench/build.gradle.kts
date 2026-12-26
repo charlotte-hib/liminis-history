@@ -34,7 +34,7 @@ dependencies {
 	// The curation model to the API's generated models and back (web/ClaimApiMapper.kt), as the site's ApiMapper.
 	implementation("org.mapstruct:mapstruct:$mapstructVersion")
 	kapt("org.mapstruct:mapstruct-processor:$mapstructVersion")
-	implementation("com.anthropic:anthropic-java:3.17.0")
+	implementation("com.anthropic:anthropic-java:3.27.0")
 	implementation("org.springframework.boot:spring-boot-starter-restclient")
 	// One shared pace for every call to Wikimedia: rate limiter, bulkhead and retry, configured in application.yaml.
 	implementation("io.github.resilience4j:resilience4j-spring-boot4:2.4.0")
@@ -53,7 +53,7 @@ dependencies {
 	testImplementation("org.jetbrains.kotlin:kotlin-test-junit5")
 	testImplementation(testFixtures(project(":core")))
 	// A fake Wikimedia on a real port, answering with responses recorded from the real one.
-	testImplementation("org.wiremock.integrations:wiremock-spring-boot:4.4.3")
+	testImplementation("org.wiremock.integrations:wiremock-spring-boot:4.4.5")
 	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
